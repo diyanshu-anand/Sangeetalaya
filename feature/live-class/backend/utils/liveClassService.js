@@ -1,0 +1,29 @@
+import LiveClass from "../models/LiveClass.js";
+import ClassAttendance from "../models/ClassAttendance.js";
+import { closeRoom } from "./livekit.js";
+
+const NOTES_WINDOW_MS = 10 * 60 * 1000; // students can submit notes for 10 min after class
+
+// LIVE -> ENDING. Atomic: only one caller wins, so double-clicks are harmless.
+export function beginGracefulEnd(liveClassId, reason, graceSeconds = 60) {
+    return LiveClass.findOneAndUpdate(
+        { _id: liveClassId, status: "LIVE" },
+        { status: "ENDING", endReason: reason, endsAt: new Date(Date.now() + graceSeconds * 1000) },
+        { new: true }
+    );
+}
+
+// ENDING -> ENDED, close the room, close attendance rows
+export async function finalizeClass(liveClassId) {
+    const now = new Date();
+    const cls = await LiveClass.findOneAndUpdate(
+        { _id: liveClassId, status: "ENDING" },
+        { status: "ENDED", endedAt: now, notesWindowEndsAt: new Date(now.getTime() + NOTES_WINDOW_MS) },
+        { new: true }
+    );
+    if (!cls) return null;
+
+    await closeRoom(cls.roomName);
+    await ClassAttendance.updateMany({ liveClassId: cls._id, leftAt: null }, { leftAt: now });
+    return cls;
+}
