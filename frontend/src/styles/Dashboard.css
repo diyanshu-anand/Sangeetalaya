@@ -236,3 +236,20 @@
   color: #555;
   margin-bottom: 20px;
 }
+
+
+.my-notes-dashboard-btn {
+  padding: 12px 30px;
+  background-color: #87ceeb;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 15px;
+}
+
+.my-notes-dashboard-btn:hover {
+  background-color: #5cbbe0;
+}
