@@ -20,6 +20,7 @@
     "express-rate-limit": "^6.11.2",
     "helmet": "^6.2.0",
     "jsonwebtoken": "^9.0.2",
+    "livekit-server-sdk": "^2.20.0",
     "mongoose": "^7.8.7",
     "pdfkit": "^0.17.2",
     "qrcode": "^1.5.4",

@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import "../styles/Dashboard.css";
 import logo from "../assests/Sangeetalaya_logo.png";
@@ -13,6 +14,7 @@ function Dashboard() {
   useEffect(() => {
     // Load user
     const storedUser = localStorage.getItem("user");
+
     if (storedUser) {
       setUser(JSON.parse(storedUser));
     } else {
@@ -22,8 +24,12 @@ function Dashboard() {
     // Fetch courses
     const fetchCourses = async () => {
       try {
-        const res = await fetch("https://sangeetalaya.onrender.com/api/courses");
+        const res = await fetch(
+          "https://sangeetalaya.onrender.com/api/courses"
+        );
+
         if (!res.ok) throw new Error("Failed to fetch courses");
+
         const data = await res.json();
         setCourses(data);
       } catch (err) {
@@ -43,9 +49,11 @@ function Dashboard() {
         <div className="nav-left">
           <img src={logo} alt="Logo" className="nav-logo" />
         </div>
+
         <div className="nav-center">
           <h1 className="nav-title">SANGEETALAYA</h1>
         </div>
+
         <div className="nav-right">
           <div className="user-badge">
             <span className="user-avatar">
@@ -56,9 +64,18 @@ function Dashboard() {
         </div>
       </nav>
 
-      {/* Signometer Section */}
+      {/* Dashboard Actions */}
       <div className="signometer-section">
-        <button className="signometer-btn">Go to Signometer</button>
+        <button className="signometer-btn">
+          Go to Signometer
+        </button>
+
+        <button
+          className="my-notes-dashboard-btn"
+          onClick={() => navigate("/my-notes")}
+        >
+          My Notes
+        </button>
       </div>
 
       {/* Courses Section */}
@@ -74,7 +91,10 @@ function Dashboard() {
             {courses.map((course) => (
               <div key={course._id} className="course-card">
                 <img
-                  src={course.thumbnail || "https://via.placeholder.com/300"}
+                  src={
+                    course.thumbnail ||
+                    "https://via.placeholder.com/300"
+                  }
                   alt={course.title}
                   className="course-image"
                 />
