@@ -12,7 +12,8 @@ function CourseIntro() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`https://sangeetalaya.onrender.com/api/courses/${id}`)
+    // fetch(`https://sangeetalaya.onrender.com/api/courses/${id}`)
+    fetch(`http://localhost:5000/api/courses/${id}`) //Development url (Divyanshu Anand 11/12/2026)(Several time change of dev url has beeen found do not commit it again.)
       .then((res) => res.json())
       .then((data) => setCourse(data))
       .catch((err) => console.error("Error fetching course:", err));

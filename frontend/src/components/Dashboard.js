@@ -25,7 +25,8 @@ function Dashboard() {
     const fetchCourses = async () => {
       try {
         const res = await fetch(
-          "https://sangeetalaya.onrender.com/api/courses"
+          // "https://sangeetalaya.onrender.com/api/courses"
+          "http://localhost:5000/api/courses" //Development url (Divyanshu Anand 11/12/2026)(Several time change of dev url has beeen found do not commit it again.)
         );
 
         if (!res.ok) throw new Error("Failed to fetch courses");

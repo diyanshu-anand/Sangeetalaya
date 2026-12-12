@@ -3,7 +3,8 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/MyNotes.css";
 
-const API_URL = "https://sangeetalaya.onrender.com/api/notes";
+// const API_URL = "https://sangeetalaya.onrender.com/api/notes";
+const API_URL = "http://localhost:5000/api/notes"; //Development URL (Divyanshu Anand 11/12/2026)
 
 function MyNotes() {
   const navigate = useNavigate();

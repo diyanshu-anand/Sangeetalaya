@@ -1,6 +1,6 @@
 import LiveClass from "../models/LiveClass.js";
 import ClassAttendance from "../models/ClassAttendance.js";
-import { closeRoom } from "./livekit.js";
+import { closeRoom } from "../routes/livekit.js";
 
 const NOTES_WINDOW_MS = 10 * 60 * 1000; // students can submit notes for 10 min after class
 

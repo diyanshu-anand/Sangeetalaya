@@ -5,7 +5,9 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const API = process.env.REACT_APP_API_URL; // e.g. https://your-backend.onrender.com
+// const API = process.env.REACT_APP_API_URL; // e.g. https://your-backend.onrender.com
+const API = "http://localhost:5000"; // e.g. https://your-backend.onrender.com
+
 const auth = () => ({ headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }); // adjust to how you store the JWT
 
 export default function LiveClassCard({ user }) {

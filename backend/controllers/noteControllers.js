@@ -1,4 +1,3 @@
-
 import Note from "../models/Note.js";
 
 const validSourceTypes = ["live", "recorded", "personal"];

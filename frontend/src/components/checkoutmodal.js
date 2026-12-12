@@ -105,7 +105,8 @@ function CheckoutModal({ course, onClose }) {
 
   const createOrder = async () => {
     setLoading(true);
-    const res = await fetch("https://sangeetalaya.onrender.com/api/payments/create-order", {
+    // const res = await fetch("https://sangeetalaya.onrender.com/api/payments/create-order", {
+    const res = await fetch("http://localhost:5000/api/payments/create-order", { //Development url (Divyanshu Anand 11/12/2026)(Several time change of dev url has beeen found do not commit it again.)
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -127,7 +128,8 @@ function CheckoutModal({ course, onClose }) {
   const submitManualPayment = async () => {
     if (!txnId) return alert("Enter transaction ID");
 
-    await fetch("https://sangeetalaya.onrender.com/api/payments/manual-submit", {
+    // await fetch("https://sangeetalaya.onrender.com/api/payments/manual-submit", {
+    await fetch("http://localhost:5000/api/payments/manual-submit", { //Development url (Divyanshu Anand 11/12/2026)(Several time change of dev url has beeen found do not commit it again.)
       method: "POST",
       headers: {
         "Content-Type": "application/json",
