@@ -45,16 +45,16 @@ export const getNoteById = async (req, res) => {
 
 // POST /api/notes
 export const createNote = async (req, res) => {
-  try {
-    const {
-      title,
-      content,
-      sourceType = "personal",
-      course,
-      liveClass,
-      lessonIndex,
-      videoTimestamp,
-    } = req.body;
+    try {
+      const {
+        title,
+        content,
+        sourceType = "personal",
+        course,
+        liveClass,
+        lessonIndex,
+        videoTimestamp,
+      } = req.body;
 
     if (!validSourceTypes.includes(sourceType)) {
       return res.status(400).json({

@@ -1,6 +1,6 @@
 import express from "express";
 import LiveClass from "../models/LiveClass.js";
-import Batch from "../models/Batch.js";
+import Batch from "../models/batch.js";
 import ClassAttendance from "../models/ClassAttendance.js";
 import { protect } from "../middleware/auth.js";
 import { requireRole } from "../middleware/roles.js";

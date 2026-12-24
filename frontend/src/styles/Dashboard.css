@@ -253,3 +253,18 @@
 .my-notes-dashboard-btn:hover {
   background-color: #5cbbe0;
 }
+.student-management-dashboard-btn {
+    padding: 12px 30px;
+    background: #87ceeb;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-left: 15px;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.student-management-dashboard-btn:hover {
+    background: #5cbbe0;
+}

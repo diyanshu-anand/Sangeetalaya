@@ -47,7 +47,7 @@ paymentrouter.post("/create-order", protect, async (req, res) => {
 
       qrImage = await generateQR(qrString);
 
-      console.log("QR STRING:", qrString);
+      //console.log("QR STRING:", qrString);
 
       order.status = "QR_ISSUED";
       await order.save();

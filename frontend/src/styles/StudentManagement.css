@@ -1,0 +1,224 @@
+
+.student-management-container {
+    min-height: 100vh;
+    background: #f7f9fb;
+    color: #333;
+    font-family: "Inter", sans-serif;
+}
+
+.student-management-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: #111;
+    color: white;
+}
+
+.student-management-navbar h2 {
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.student-management-navbar button,
+.student-management-toolbar button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 22px;
+    background: #87ceeb;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.student-management-navbar button:hover,
+.student-management-toolbar button:hover {
+    background: #5cbbe0;
+}
+
+.student-management-main {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 25px 50px;
+}
+
+.student-management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.student-management-header h1 {
+    margin: 0 0 8px;
+    color: #333;
+}
+
+.student-management-header p {
+    color: #666;
+    margin: 0;
+}
+
+.management-role {
+    background: #e0f2fe;
+    color: #075985;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.student-management-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.student-stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+.student-stat-card h3 {
+    font-size: 28px;
+    margin: 0 0 8px;
+    color: #087ca7;
+}
+
+.student-stat-card p {
+    margin: 0;
+    color: #666;
+}
+
+.student-management-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.student-management-toolbar input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+    font-size: 14px;
+}
+
+.student-management-toolbar input:focus {
+    border-color: #5cbbe0;
+}
+
+.student-table-wrapper {
+    overflow-x: auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+.student-management-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.student-management-table th,
+.student-management-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.student-management-table th {
+    background: #111;
+    color: white;
+    font-weight: 500;
+}
+
+.student-management-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.student-category {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.student-category.online {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.student-category.physical {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.student-management-table select {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+.student-management-table select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.student-management-table small {
+    display: block;
+    margin-top: 5px;
+    color: #666;
+}
+
+.student-management-message {
+    text-align: center;
+    padding: 35px;
+    color: #666;
+}
+
+.student-management-error {
+    padding: 14px;
+    margin: 15px 0;
+    background: #fee2e2;
+    color: #991b1b;
+    border-radius: 8px;
+}
+
+@media (max-width: 700px) {
+    .student-management-main {
+        padding: 0 15px 35px;
+    }
+
+    .student-management-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .student-management-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .student-management-toolbar {
+        flex-direction: column;
+    }
+
+    .student-management-navbar {
+        padding: 14px 16px;
+    }
+
+    .student-management-navbar h2 {
+        font-size: 17px;
+    }
+}

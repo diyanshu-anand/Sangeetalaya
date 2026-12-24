@@ -1,49 +1,48 @@
+  import "./env.js";
+  import express from "express";
+  import mongoose from "mongoose";
+  import dotenv from "dotenv";
+  import cors from "cors";
+  import validator from "validator";
 
-import "./env.js";
-import express from "express";
-import mongoose from "mongoose";
-import dotenv from "dotenv";
-import cors from "cors";
 
-import router from "./routes/auth.js";
-import courseRoutes from "./routes/courses.js";
-import paymentrouter from "./routes/payments.js";
-import noteRoutes from "./routes/notes.js";
+  import router from "./routes/auth.js";
+  import courseRoutes from "./routes/courses.js";
+  import paymentrouter from "./routes/payments.js";
+  import noteRoutes from "./routes/notes.js";
+  import liveRoutes from "./routes/live.js";
+  import tablaRoutes from "./routes/tabla.js";
+  import userRoutes from "./routes/users.js";
+  dotenv.config();
 
-dotenv.config();
+  const app = express();
 
-const app = express();
+  app.use(express.json({ limit: "10mb" }));
+  app.use(cors({
+      origin: ["http://localhost:3000",
+  "https://sangeetalaya-1.onrender.com"],
+      credentials: true
+  }));
 
-// Middleware
-app.use(express.json({ limit: "10mb" }));
+  app.get("/", (req, res) => {
+      res.send("Ecosystem being prepared");
+  });
 
-app.use(cors({
-    origin: [
-        "http://localhost:3000",
-        "https://sangeetalaya-1.onrender.com"
-    ],
-    credentials: true
-}));
+  app.use("/api/auth", router);
+  app.use("/api/courses", courseRoutes);
+  app.use("/api/payments", paymentrouter);
+  app.use("/api/notes", noteRoutes);
+  app.use("/api/live", liveRoutes);
+  app.use("/api/tabla", tablaRoutes);  // <-- ADD THIS LINE
+  app.use("/api/users", userRoutes);
 
-// Health Route
-app.get("/", (req, res) => {
-    res.send("Ecosystem being prepared");
-});
 
-// Routes
-app.use("/api/auth", router);
-app.use("/api/courses", courseRoutes);
-app.use("/api/payments", paymentrouter);
-app.use("/api/notes", noteRoutes);
+  mongoose.connect(process.env.MONGO_URI)
+      .then(() => console.log("MongoDB Connected"))
+      .catch((err) => console.log(err));
 
-// MongoDB Connection
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => console.log("MongoDB Connected"))
-    .catch((err) => console.log(err));
+  const PORT = process.env.PORT || 5000;
 
-// Server
-const PORT = process.env.PORT || 5000;
-
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+  app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+  });

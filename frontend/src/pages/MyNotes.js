@@ -1,4 +1,4 @@
- import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
   import { useNavigate } from "react-router-dom";
   import "../styles/MyNotes.css";
 
@@ -8,8 +8,7 @@
     const navigate = useNavigate();
 
     const [notes, setNotes] = useState([]);
-    const [filter, setFilter] = useState("all"); // 'all' | 'live' |
-  'personal' | 'recorded'
+    const [filter, setFilter] = useState("all");
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
@@ -79,7 +78,6 @@
       }
     };
 
-    // Filtered notes based on sourceType
     const filteredNotes = notes.filter((note) => {
       if (filter === "all") return true;
       return note.sourceType === filter;
@@ -106,7 +104,6 @@
             </div>
           </div>
 
-          {/* Source Type Filter Tabs */}
           <div style={{ display: "flex", gap: "10px", margin: "20px 0",
   flexWrap: "wrap" }}>
             {["all", "live", "personal", "recorded"].map((type) => (
@@ -195,3 +192,5 @@
       </div>
     );
   }
+
+  export default MyNotes;

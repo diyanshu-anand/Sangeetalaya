@@ -26,7 +26,7 @@ function Dashboard() {
       try {
         const res = await fetch(
           // "https://sangeetalaya.onrender.com/api/courses"
-          "http://localhost:5000/api/courses" //Development url (Divyanshu Anand 11/12/2026)(Several time change of dev url has beeen found do not commit it again.)
+          "http://localhost:5000/api/courses" // Development URL (Divyanshu Anand 11/12/2026)
         );
 
         if (!res.ok) throw new Error("Failed to fetch courses");
@@ -77,6 +77,16 @@ function Dashboard() {
         >
           My Notes
         </button>
+
+        {/* Manage Students: Only visible to Admin and Teacher */}
+        {["ADMIN", "TEACHER"].includes(user.role) && (
+          <button
+            className="student-management-dashboard-btn"
+            onClick={() => navigate("/student-management")}
+          >
+            Manage Students
+          </button>
+        )}
       </div>
 
       {/* Courses Section */}

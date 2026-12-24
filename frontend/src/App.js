@@ -11,6 +11,7 @@ import LoginPanel from "./components/Login";
 import MyNotes from "./pages/MyNotes";
 import LiveRoom from "./pages/LiveRoom";
 import LiveClassTest from "./pages/LiveClassTest";
+import StudentManagement from "./pages/StudentManagement";
 
 function App() {
   const [msg, setMsg] = useState("");
@@ -31,7 +32,8 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/course/:id" element={<CourseIntro />} />
         <Route path="/my-notes" element={<MyNotes />} />
-        <Route path="/liveRoom" element={<LiveRoom />} />
+        <Route path="/student-management" element={<StudentManagement />} />
+        <Route path="/live/:id" element={<LiveRoom />} />
         <Route path="/live-test" element={<LiveClassTest />} />
       </Routes>
     </Router>
