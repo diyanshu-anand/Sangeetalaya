@@ -1,4 +1,3 @@
-
 import { openNotesDB } from "./notesDB";
 
 import {

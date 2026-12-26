@@ -1,4 +1,3 @@
-
 const DB_NAME = "SangeetalayaOfflineDB";
 const DB_VERSION = 2;
 
