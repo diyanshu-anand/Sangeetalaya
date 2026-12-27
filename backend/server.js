@@ -19,10 +19,15 @@
 
   app.use(express.json({ limit: "10mb" }));
   app.use(cors({
-      origin: ["http://localhost:3000",
-  "https://sangeetalaya-1.onrender.com"],
-      credentials: true
-  }));
+    origin: [
+        "http://localhost:3000",
+        "http://localhost:3001",
+        "http://localhost:3002",
+        "http://localhost:3003",
+        "https://sangeetalaya-1.onrender.com"
+    ],
+    credentials: true
+    }));
 
   app.get("/", (req, res) => {
       res.send("Ecosystem being prepared");
