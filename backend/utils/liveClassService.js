@@ -27,3 +27,32 @@ export async function finalizeClass(liveClassId) {
     await ClassAttendance.updateMany({ liveClassId: cls._id, leftAt: null }, { leftAt: now });
     return cls;
 }
+// Automatically finalize classes after their graceful-ending period.
+export async function finalizeExpiredClasses() {
+    const now = new Date();
+
+    const expiredClasses = await LiveClass.find({
+        status: "ENDING",
+        endsAt: { $lte: now }
+    }).select("_id");
+
+    for (const cls of expiredClasses) {
+        try {
+            await finalizeClass(cls._id);
+            console.log(`Live class finalized: ${cls._id}`);
+        } catch (error) {
+            console.error(`Failed to finalize live class ${cls._id}:`, error);
+        }
+    }
+}
+
+// Run the checker every 5 seconds.
+export function startLiveClassFinalizer() {
+    setInterval(async () => {
+        try {
+            await finalizeExpiredClasses();
+        } catch (error) {
+            console.error("Live class finalizer error:", error);
+        }
+    }, 5000);
+}

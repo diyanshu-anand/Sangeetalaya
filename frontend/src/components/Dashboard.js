@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import "../styles/Dashboard.css";
 import logo from "../assests/Sangeetalaya_logo.png";
 import { useNavigate } from "react-router-dom";
+import LiveClassCard from "./LiveClassCard";
 
 function Dashboard() {
   const [user, setUser] = useState({ name: "" });
@@ -88,6 +89,9 @@ function Dashboard() {
           </button>
         )}
       </div>
+
+      {/* Live Classes Section */}
+      <LiveClassCard user={user} />
 
       {/* Courses Section */}
       <div className="courses-section">

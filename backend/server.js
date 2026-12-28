@@ -11,6 +11,7 @@
   import paymentrouter from "./routes/payments.js";
   import noteRoutes from "./routes/notes.js";
   import liveRoutes from "./routes/live.js";
+  import { startLiveClassFinalizer } from "./utils/liveClassService.js";
   import tablaRoutes from "./routes/tabla.js";
   import userRoutes from "./routes/users.js";
   dotenv.config();
@@ -49,5 +50,7 @@
   const PORT = process.env.PORT || 5000;
 
   app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-  });
+    console.log(`Server running on port ${PORT}`);
+    startLiveClassFinalizer();
+    console.log("Live class finalizer started");
+});
