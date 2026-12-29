@@ -14,17 +14,33 @@ export function beginGracefulEnd(liveClassId, reason, graceSeconds = 60) {
 }
 
 // ENDING -> ENDED, close the room, close attendance rows
+// LIVE or ENDING -> ENDED, close the room and attendance rows.
 export async function finalizeClass(liveClassId) {
     const now = new Date();
+
     const cls = await LiveClass.findOneAndUpdate(
-        { _id: liveClassId, status: "ENDING" },
-        { status: "ENDED", endedAt: now, notesWindowEndsAt: new Date(now.getTime() + NOTES_WINDOW_MS) },
+        {
+            _id: liveClassId,
+            status: { $in: ["LIVE", "ENDING"] }
+        },
+        {
+            status: "ENDED",
+            endedAt: now,
+            endsAt: now,
+            notesWindowEndsAt: new Date(now.getTime() + NOTES_WINDOW_MS)
+        },
         { new: true }
     );
+
     if (!cls) return null;
 
     await closeRoom(cls.roomName);
-    await ClassAttendance.updateMany({ liveClassId: cls._id, leftAt: null }, { leftAt: now });
+
+    await ClassAttendance.updateMany(
+        { liveClassId: cls._id, leftAt: null },
+        { leftAt: now }
+    );
+
     return cls;
 }
 // Automatically finalize classes after their graceful-ending period.
@@ -38,12 +54,12 @@ export async function finalizeExpiredClasses() {
 
     for (const cls of expiredClasses) {
         try {
-            await finalizeClass(cls._id);
+             await finalizeClass(cls._id);
             console.log(`Live class finalized: ${cls._id}`);
-        } catch (error) {
+            } catch (error) {
             console.error(`Failed to finalize live class ${cls._id}:`, error);
-        }
     }
+}
 }
 
 // Run the checker every 5 seconds.

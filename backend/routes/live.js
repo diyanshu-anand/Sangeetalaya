@@ -9,7 +9,8 @@ import {
     createJoinToken,
     getWsUrl
 } from "../utils/livekit.js";
-import { beginGracefulEnd } from "../utils/liveClassService.js";
+import { finalizeClass } from "../utils/liveClassService.js";
+
 
 const liveRouter = express.Router();
 
@@ -263,15 +264,18 @@ liveRouter.post(
                 });
             }
 
-            const updated = await beginGracefulEnd(
-                cls._id,
-                "TEACHER_ENDED",
-                60
-            );
+            const updated = await finalizeClass(cls._id);
+
+                if (!updated) {
+                return res.status(409).json({
+                    error: "Class has already ended or is being finalized"
+                });
+            }
 
             res.json({
-                status: (updated || cls).status,
-                endsAt: (updated || cls).endsAt
+            status: updated.status,
+                endedAt: updated.endedAt,
+                 notesWindowEndsAt: updated.notesWindowEndsAt
             });
 
         } catch (err) {
