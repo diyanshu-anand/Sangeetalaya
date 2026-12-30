@@ -1,3 +1,4 @@
+
 .dashboard-container {
   font-family: "Inter", sans-serif;
   background-color: #f7f9fb;
@@ -6,42 +7,36 @@
 }
 
 /* Navbar */
+
 .navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 40px;
-  background: rgba(0,0,0,0.4);
-  /* background-color: #87ceeb; */
+  padding: 12px 32px;
+  background: #111;
+  color: white;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  border-radius: 0 0 10px 10px;
+}
+
+.nav-left,
+.nav-right,
+.nav-center {
+  display: flex;
+  align-items: center;
 }
 
 .nav-logo {
   height: 45px;
   width: auto;
+  object-fit: contain;
 }
 
 .nav-title {
-  font-size: 1.8rem;
+  font-size: 1.7rem;
   font-weight: 600;
   color: #fff;
   letter-spacing: 2px;
-  margin-left: 95px;
-}
-
-.navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 24px;
-  background: #111;
-  color: white;
-}
-
-.nav-right {
-  display: flex;
-  align-items: center;
+  margin: 0;
 }
 
 .user-badge {
@@ -51,19 +46,13 @@
   background: #1e1e1e;
   padding: 8px 14px;
   border-radius: 30px;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-.user-badge:hover {
-  background: #2a2a2a;
 }
 
 .user-avatar {
   width: 32px;
   height: 32px;
   background: #ff9800;
-  color: black;
+  color: #111;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -76,195 +65,327 @@
   font-weight: 500;
 }
 
-/* Signometer Section */
+/* Dashboard Actions */
+
 .signometer-section {
-  text-align: center;
-  margin: 40px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 32px 20px;
 }
 
-.signometer-btn {
-  padding: 12px 30px;
-  background-color: #708090;
+.signometer-btn,
+.my-notes-dashboard-btn,
+.student-management-dashboard-btn {
+  padding: 11px 24px;
+  background-color: #87ceeb;
   color: #fff;
   border: none;
   border-radius: 25px;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.signometer-btn {
+  background-color: #708090;
 }
 
 .signometer-btn:hover {
   background-color: #5f6e7f;
+  transform: translateY(-2px);
 }
 
-/* Courses Section */
+.my-notes-dashboard-btn:hover,
+.student-management-dashboard-btn:hover {
+  background-color: #5cbbe0;
+  transform: translateY(-2px);
+}
+
+/* Course Catalogue */
+
 .courses-section {
-  padding: 0 60px 60px;
+  padding: 10px 48px 60px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.courses-heading {
+  text-align: center;
+  margin-bottom: 30px;
 }
 
 .section-title {
-  text-align: center;
-  font-size: 1.8rem;
-  color: #708090;
-  margin-bottom: 40px;
+  font-size: 1.9rem;
+  color: #263746;
+  margin: 0 0 8px;
+  font-weight: 700;
 }
+
+.courses-subtitle {
+  color: #777;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Responsive Course Grid */
 
 .courses-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 390px), 1fr)
+  );
+  gap: 22px;
 }
 
+/* Landscape Course Card */
+
 .course-card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  min-height: 155px;
   background-color: #fff;
-  border-radius: 15px;
+  border: 1px solid #e9edf1;
+  border-radius: 13px;
   overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.055);
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .course-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
+  border-color: #b9dce9;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+.course-card:focus-visible {
+  outline: 3px solid #5cbbe0;
+  outline-offset: 3px;
+}
+
+/* Course Image */
+
+.course-image-container {
+  flex: 0 0 36%;
+  min-width: 120px;
+  max-width: 180px;
+  min-height: 155px;
+  background-color: #f0f2f4;
+  overflow: hidden;
 }
 
 .course-image {
+  display: block;
   width: 100%;
-  height: 180px;
+  height: 100%;
+  min-height: 155px;
   object-fit: cover;
 }
 
+/* Course Information */
+
 .course-info {
+  flex: 1;
+  min-width: 0;
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
-  padding: 16px;
+  padding: 18px 20px;
 }
 
 .course-details h3 {
-  margin: 0;
-  color: #333;
+  color: #263746;
+  font-size: 1.08rem;
+  font-weight: 650;
+  line-height: 1.4;
+  margin: 0 0 9px;
 }
 
 .course-details p {
-  font-size: 0.9rem;
-  color: #555;
-  margin-top: 4px;
+  color: #707982;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 0;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.purchase-btn {
-  background-color: #87ceeb;
-  color: white;
-  border: none;
-  padding: 8px 18px;
-  border-radius: 20px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  margin-bottom: 20px;
-}
-
-.purchase-btn:hover {
-  background-color: #5cbbe0;
-}
-
-
-/* Modal overlay */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.6);
+.course-view-link {
   display: flex;
-  justify-content: center;
   align-items: center;
-  z-index: 1000;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 13px;
+  color: #2687ad;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
-/* Modal content */
-.modal-content {
-  background-color: #fff;
-  padding: 30px;
-  border-radius: 15px;
+.course-card:hover .course-view-link {
+  color: #12678a;
+}
+
+/* Loading, Error and Empty States */
+
+.loading-text,
+.no-courses-text {
+  text-align: center;
+  padding: 35px 15px;
+  color: #777;
+  font-size: 1rem;
+}
+
+.course-message {
   max-width: 600px;
-  width: 90%;
-  position: relative;
+  margin: 20px auto;
+  padding: 14px 18px;
+  border-radius: 8px;
   text-align: center;
 }
 
-.modal-image {
-  width: 100%;
-  max-height: 250px;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 20px;
+.course-error {
+  color: #b3261e;
+  background-color: #fff0ef;
+  border: 1px solid #f3c4c0;
 }
 
-.close-btn {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: none;
-  border: none;
-  font-size: 24px;
-  cursor: pointer;
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 18px;
+  }
+
+  .nav-title {
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+  }
+
+  .nav-logo {
+    height: 38px;
+  }
+
+  .user-badge {
+    padding: 6px 9px;
+    gap: 7px;
+  }
+
+  .user-name {
+    font-size: 12px;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .courses-section {
+    padding: 10px 22px 45px;
+  }
+
+  .courses-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
 }
 
-.view-btn {
-  background-color: #708090;
-  color: white;
-  border: none;
-  padding: 6px 14px;
-  border-radius: 20px;
-  cursor: pointer;
-  margin-left: 10px;
-  transition: background-color 0.3s ease;
-}
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 12px;
+  }
 
-.view-btn:hover {
-  background-color: #5f6e7f;
-}
+  .nav-logo {
+    height: 32px;
+  }
 
-/* Adjust modal text */
-.modal-content h2 {
-  margin: 10px 0;
-  color: #333;
-}
+  .nav-title {
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+  }
 
-.modal-content p {
-  color: #555;
-  margin-bottom: 20px;
-}
+  .user-avatar {
+    width: 28px;
+    height: 28px;
+  }
 
+  .user-name {
+    max-width: 75px;
+  }
 
-.my-notes-dashboard-btn {
-  padding: 12px 30px;
-  background-color: #87ceeb;
-  color: #fff;
-  border: none;
-  border-radius: 25px;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  margin-left: 15px;
-}
+  .signometer-section {
+    gap: 9px;
+    margin: 24px 12px;
+  }
 
-.my-notes-dashboard-btn:hover {
-  background-color: #5cbbe0;
-}
-.student-management-dashboard-btn {
-    padding: 12px 30px;
-    background: #87ceeb;
-    color: white;
-    border: none;
-    border-radius: 25px;
-    cursor: pointer;
-    margin-left: 15px;
-    font-size: 14px;
-    transition: background 0.3s ease;
-}
+  .signometer-btn,
+  .my-notes-dashboard-btn,
+  .student-management-dashboard-btn {
+    padding: 10px 15px;
+    font-size: 0.82rem;
+  }
 
-.student-management-dashboard-btn:hover {
-    background: #5cbbe0;
+  .courses-section {
+    padding: 8px 14px 35px;
+  }
+
+  .courses-heading {
+    margin-bottom: 22px;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+  }
+
+  .courses-subtitle {
+    font-size: 0.84rem;
+  }
+
+  .course-card {
+    min-height: 130px;
+  }
+
+  .course-image-container {
+    flex-basis: 32%;
+    min-width: 100px;
+    max-width: 125px;
+    min-height: 130px;
+  }
+
+  .course-image {
+    min-height: 130px;
+  }
+
+  .course-info {
+    padding: 13px 12px;
+  }
+
+  .course-details h3 {
+    font-size: 0.94rem;
+    margin-bottom: 6px;
+  }
+
+  .course-details p {
+    font-size: 0.78rem;
+    -webkit-line-clamp: 3;
+  }
+
+  .course-view-link {
+    font-size: 0.78rem;
+    margin-top: 9px;
+  }
 }
