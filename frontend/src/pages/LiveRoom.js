@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -23,31 +22,39 @@ export default function LiveRoom() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
-  // User role
   const [userRole, setUserRole] = useState("");
 
-  // Class status
   const [classStatus, setClassStatus] = useState("LIVE");
   const [statusMessage, setStatusMessage] = useState("");
 
-  // Note-taking states
   const [noteContent, setNoteContent] = useState("");
   const [saving, setSaving] = useState(false);
+  const [endingClass, setEndingClass] = useState(false);
 
-  // Handle saving private note
+  const isTeacherOrAdmin =
+    userRole === "TEACHER" || userRole === "ADMIN";
+
+  // Save a private note for the currently logged-in user.
   const handleSaveNote = async () => {
-    if (!noteContent.trim()) return;
+    if (!noteContent.trim() || saving) return;
 
     if (classStatus !== "LIVE" && classStatus !== "ENDING") {
-      alert("This class has ended. You can access your previously saved notes in My Notes.");
+      alert(
+        "This class has ended. You can access your previously saved notes in My Notes."
+      );
+      return;
+    }
+
+    const jwt = localStorage.getItem("token");
+
+    if (!jwt) {
+      alert("Please login again to save your note.");
       return;
     }
 
     setSaving(true);
 
     try {
-      const jwt = localStorage.getItem("token");
-
       await axios.post(
         `${API}/api/notes`,
         {
@@ -67,27 +74,95 @@ export default function LiveRoom() {
       alert("Note saved successfully!");
     } catch (err) {
       console.error("Save note error:", err.response?.data || err);
-      alert(err.response?.data?.message || err.response?.data?.error || "Failed to save note");
+
+      alert(
+        err.response?.data?.message ||
+          err.response?.data?.error ||
+          "Failed to save note."
+      );
     } finally {
       setSaving(false);
     }
   };
 
-  // 1. Join class and obtain LiveKit token
+  // Teacher/Admin manually ends the current batch's live class.
+  const handleEndClass = async () => {
+    if (!isTeacherOrAdmin || endingClass) return;
+
+    const confirmed = window.confirm(
+      "Are you sure you want to end this live class? Students will be disconnected."
+    );
+
+    if (!confirmed) return;
+
+    const jwt = localStorage.getItem("token");
+
+    if (!jwt) {
+      setError("Your session has expired. Please login again.");
+      return;
+    }
+
+    setEndingClass(true);
+    setStatusMessage("Ending classroom...");
+
+    try {
+      await axios.post(
+        `${API}/api/live/${id}/end`,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${jwt}`,
+          },
+        }
+      );
+
+      setClassStatus("ENDED");
+      setStatusMessage("Class has ended successfully.");
+    } catch (err) {
+      console.error("End class error:", err.response?.data || err);
+
+      setStatusMessage(
+        err.response?.data?.error || "Unable to end the class."
+      );
+
+      alert(
+        err.response?.data?.error ||
+          "Unable to end the class. Please try again."
+      );
+    } finally {
+      setEndingClass(false);
+    }
+  };
+
+  // 1. Join the existing LiveKit classroom.
   useEffect(() => {
+    let isMounted = true;
+
     const joinClass = async () => {
       try {
         const jwt = localStorage.getItem("token");
 
         if (!jwt) {
-          setError("Please login first.");
-          setLoading(false);
+          if (isMounted) {
+            setError("Please login first.");
+            setLoading(false);
+          }
           return;
         }
 
-        // Read the current user's role
-        const storedUser = JSON.parse(localStorage.getItem("user") || "{}");
-        setUserRole(storedUser.role || "");
+        let storedUser = {};
+
+        try {
+          storedUser = JSON.parse(
+            localStorage.getItem("user") || "{}"
+          );
+        } catch {
+          storedUser = {};
+        }
+
+        if (isMounted) {
+          setUserRole(storedUser.role || "");
+        }
 
         const response = await axios.post(
           `${API}/api/live/${id}/join`,
@@ -99,25 +174,34 @@ export default function LiveRoom() {
           }
         );
 
+        if (!isMounted) return;
+
         setToken(response.data.token);
         setWsUrl(response.data.wsUrl);
-
       } catch (err) {
         console.error("Live room error:", err.response?.data || err);
 
-        setError(
-          err.response?.data?.error ||
-          "Unable to join the live classroom."
-        );
+        if (isMounted) {
+          setError(
+            err.response?.data?.error ||
+              "Unable to join the live classroom."
+          );
+        }
       } finally {
-        setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     };
 
     joinClass();
+
+    return () => {
+      isMounted = false;
+    };
   }, [id]);
 
-  // 2. Poll class status every 5 seconds
+  // 2. Check class status every 5 seconds.
   useEffect(() => {
     const jwt = localStorage.getItem("token");
 
@@ -135,12 +219,12 @@ export default function LiveRoom() {
     };
 
     const checkStatus = async () => {
-      if (isFetching) return true;
+      if (isFetching) return false;
 
       isFetching = true;
 
       try {
-        const res = await axios.get(
+        const response = await axios.get(
           `${API}/api/live/${id}/status`,
           {
             headers: {
@@ -151,7 +235,7 @@ export default function LiveRoom() {
 
         if (!isMounted) return false;
 
-        const data = res.data;
+        const data = response.data;
 
         if (!data || !data.status) return true;
 
@@ -162,37 +246,32 @@ export default function LiveRoom() {
             ? Math.max(
                 0,
                 Math.round(
-                  (new Date(data.endsAt).getTime() - Date.now()) / 1000
+                  (new Date(data.endsAt).getTime() - Date.now()) /
+                    1000
                 )
               )
             : 60;
 
           setStatusMessage(
-            `Class ending in ~${remainingSec}s. Please prepare to leave.`
+            `Class ending in approximately ${remainingSec} seconds.`
           );
 
         } else if (data.status === "ENDED") {
-
-          // Class has officially ended.
-          setStatusMessage("Class has ended. Returning to Dashboard...");
+          setStatusMessage("Class has ended.");
 
           stopPolling();
 
-          // Students must leave the classroom.
           if (userRole === "STUDENT") {
             navigate("/dashboard", { replace: true });
             return false;
           }
 
-          // Admin and teachers remain on the ended classroom screen.
           return false;
-
         } else {
           setStatusMessage("");
         }
 
         return true;
-
       } catch (err) {
         console.warn(
           "Status poll error:",
@@ -200,7 +279,6 @@ export default function LiveRoom() {
         );
 
         return true;
-
       } finally {
         isFetching = false;
       }
@@ -220,10 +298,9 @@ export default function LiveRoom() {
       isMounted = false;
       stopPolling();
     };
-
   }, [id, userRole, navigate]);
 
-  // Loading screen
+  // Loading screen.
   if (loading) {
     return (
       <div className="live-room-message">
@@ -233,7 +310,7 @@ export default function LiveRoom() {
     );
   }
 
-  // Error screen
+  // Error screen.
   if (error) {
     return (
       <div className="live-room-message">
@@ -247,7 +324,7 @@ export default function LiveRoom() {
     );
   }
 
-  // Missing connection details
+  // Missing LiveKit connection details.
   if (!token || !wsUrl) {
     return (
       <div className="live-room-message">
@@ -260,7 +337,7 @@ export default function LiveRoom() {
     );
   }
 
-  // Ended class screen for Admin/Teacher
+  // Ended classroom screen for Teacher/Admin.
   if (classStatus === "ENDED" && userRole !== "STUDENT") {
     return (
       <div className="live-room-message">
@@ -276,7 +353,6 @@ export default function LiveRoom() {
 
   return (
     <div className="live-room-container">
-
       {/* Classroom Header */}
       <div className="live-room-header">
         <div>
@@ -296,12 +372,38 @@ export default function LiveRoom() {
           )}
         </div>
 
-        <button onClick={() => navigate("/dashboard")}>
-          Leave Classroom
-        </button>
+        <div
+          style={{
+            display: "flex",
+            gap: "10px",
+            alignItems: "center",
+          }}
+        >
+          {isTeacherOrAdmin && classStatus === "LIVE" && (
+            <button
+              onClick={handleEndClass}
+              disabled={endingClass}
+              style={{
+                background: endingClass ? "#6b7280" : "#dc2626",
+                color: "white",
+                border: "none",
+                borderRadius: "5px",
+                padding: "9px 14px",
+                cursor: endingClass ? "not-allowed" : "pointer",
+                fontWeight: 600,
+              }}
+            >
+              {endingClass ? "Ending Class..." : "End Class"}
+            </button>
+          )}
+
+          <button onClick={() => navigate("/dashboard")}>
+            Leave Classroom
+          </button>
+        </div>
       </div>
 
-      {/* Student Notepad */}
+      {/* Private Notepad */}
       <div
         style={{
           padding: "10px 24px",
@@ -320,7 +422,7 @@ export default function LiveRoom() {
             value={noteContent}
             onChange={(e) => setNoteContent(e.target.value)}
             placeholder="Type your private note here during class..."
-            disabled={classStatus === "ENDING"}
+            disabled={classStatus === "ENDED"}
             style={{
               flex: 1,
               height: "40px",
@@ -335,7 +437,11 @@ export default function LiveRoom() {
 
           <button
             onClick={handleSaveNote}
-            disabled={saving || classStatus === "ENDING"}
+            disabled={
+              saving ||
+              classStatus === "ENDED" ||
+              !noteContent.trim()
+            }
             style={{
               padding: "8px 16px",
               background: saving ? "#6b7280" : "#10b981",
@@ -352,7 +458,7 @@ export default function LiveRoom() {
         </div>
       </div>
 
-      {/* LiveKit Classroom */}
+      {/* Existing LiveKit Classroom */}
       <LiveKitRoom
         serverUrl={wsUrl}
         token={token}
@@ -370,7 +476,6 @@ export default function LiveRoom() {
         <VideoConference />
         <RoomAudioRenderer />
       </LiveKitRoom>
-
     </div>
   );
 }

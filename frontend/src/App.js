@@ -12,6 +12,7 @@ import MyNotes from "./pages/MyNotes";
 import LiveRoom from "./pages/LiveRoom";
 import LiveClassTest from "./pages/LiveClassTest";
 import StudentManagement from "./pages/StudentManagement";
+import BatchClasses from "./pages/BatchClasses";
 
 function App() {
   const [msg, setMsg] = useState("");
@@ -35,6 +36,7 @@ function App() {
         <Route path="/student-management" element={<StudentManagement />} />
         <Route path="/live/:id" element={<LiveRoom />} />
         <Route path="/live-test" element={<LiveClassTest />} />
+        <Route path="/batches" element={<BatchClasses />} />
       </Routes>
     </Router>
   );

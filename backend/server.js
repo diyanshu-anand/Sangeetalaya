@@ -14,6 +14,7 @@
   import { startLiveClassFinalizer } from "./utils/liveClassService.js";
   import tablaRoutes from "./routes/tabla.js";
   import userRoutes from "./routes/users.js";
+  import batchRoutes from "./routes/batches.js";
   dotenv.config();
 
   const app = express();
@@ -41,6 +42,7 @@
   app.use("/api/live", liveRoutes);
   app.use("/api/tabla", tablaRoutes);  // <-- ADD THIS LINE
   app.use("/api/users", userRoutes);
+  app.use("/api/batches", batchRoutes);
 
 
   mongoose.connect(process.env.MONGO_URI)

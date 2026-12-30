@@ -1,9 +1,10 @@
-import express from "express";
+﻿import express from "express";
 import LiveClass from "../models/LiveClass.js";
 import Batch from "../models/batch.js";
 import ClassAttendance from "../models/ClassAttendance.js";
 import { protect } from "../middleware/auth.js";
 import { requireRole } from "../middleware/roles.js";
+import Usercourse from "../models/Usercourse.js";
 import {
     ensureRoom,
     createJoinToken,
@@ -26,16 +27,25 @@ async function accessFor(user, cls) {
         return "teacher";
     }
 
-    // Both ONLINE and PHYSICAL students can join
-    // if they belong to this active batch.
     if (user.role === "STUDENT") {
-        const inBatch = await Batch.exists({
+        const batch = await Batch.findOne({
             _id: cls.batchId,
             studentIds: user._id,
             active: true
+        }).select("courseId");
+
+        if (!batch || !batch.courseId) {
+            return null;
+        }
+
+        const hasPurchasedCourse = await Usercourse.exists({
+            userId: user._id,
+            courseId: batch.courseId
         });
 
-        if (inBatch) return "student";
+        if (hasPurchasedCourse) {
+            return "student";
+        }
     }
 
     return null;
@@ -106,35 +116,61 @@ liveRouter.post(
     }
 );
 
-/* ---------- TEACHER: get assigned batches ---------- */
+/* ---------- EVERYONE: get batches available to the user ---------- */
 
-liveRouter.get(
-    "/my-batches",
-    protect,
-    requireRole("TEACHER", "ADMIN"),
-    async (req, res) => {
-        try {
-            const filter =
-                req.user.role === "ADMIN"
-                    ? { active: true }
-                    : {
-                        teacherId: req.user._id,
-                        active: true
-                    };
+liveRouter.get("/my-batches", protect, async (req, res) => {
+    try {
+        let filter;
 
-            const batches = await Batch.find(filter).select("name");
-
-            res.json({ batches });
-
-        } catch (err) {
-            console.error(err);
-
-            res.status(500).json({
-                error: "Could not load batches"
+        if (req.user.role === "ADMIN") {
+            filter = { active: true };
+        } else if (req.user.role === "TEACHER") {
+            filter = {
+                teacherId: req.user._id,
+                active: true
+            };
+        } else if (req.user.role === "STUDENT") {
+            filter = {
+                studentIds: req.user._id,
+                active: true
+            };
+        } else {
+            return res.status(403).json({
+                error: "Not authorized"
             });
         }
+
+        let batches = await Batch.find(filter)
+
+            .select("name teacherId schedule courseId")
+            .populate("teacherId", "name")
+            .populate("courseId", "title");
+
+// Students must have verified course access.
+            if (req.user.role === "STUDENT") {
+                const purchasedCourses = await Usercourse.find({
+                    userId: req.user._id
+                }).distinct("courseId");
+
+                const purchasedCourseIds = new Set(
+                purchasedCourses.map(id => String(id))
+            );
+
+            batches = batches.filter(batch =>
+            batch.courseId &&
+            purchasedCourseIds.has(String(batch.courseId._id))
+        );
+        }
+
+        res.json({ batches });
+    } catch (err) {
+        console.error("Could not load user batches:", err);
+
+        res.status(500).json({
+            error: "Could not load batches"
+        });
     }
-);
+});
 
 /* ---------- HOME SCREEN: get active classes ---------- */
 
