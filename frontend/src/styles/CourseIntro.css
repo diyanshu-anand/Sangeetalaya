@@ -1,467 +1,408 @@
-/* ============================= */
-/* PAGE BASE */
-/* ============================= */
+/* =========================================
+   COURSE INTRO - NEW LAYOUT
+========================================= */
 
-.course-intro-container {
-  min-height: 100vh;
-  background: #f5f7fa;
-  color: #263746;
-  font-family: "Inter", "Segoe UI", sans-serif;
-}
-
-/* ============================= */
-/* NAVBAR */
-/* ============================= */
-
-.course-navbar {
+.course-navbar-brand {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 12px 32px;
-  background: #111;
-  color: #fff;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  gap: 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
-.course-nav-left,
-.course-nav-center,
-.course-nav-right {
-  display: flex;
-  align-items: center;
-}
-
-.course-nav-logo {
-  height: 43px;
+.course-navbar-brand img {
   width: auto;
+  height: 42px;
   object-fit: contain;
 }
 
-.course-nav-title {
-  margin: 0;
+.back-button {
+  padding: 9px 17px;
   color: #fff;
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: 2px;
-}
-
-.course-back-btn {
-  padding: 8px 17px;
   background: transparent;
-  color: #fff;
   border: 1px solid #555;
   border-radius: 22px;
   cursor: pointer;
-  font-size: 0.9rem;
-  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.course-back-btn:hover {
-  background: #fff;
+.back-button:hover {
   color: #111;
-}
-
-/* ============================= */
-/* MAIN COURSE CONTENT */
-/* ============================= */
-
-.course-intro-content {
-  width: calc(100% - 48px);
-  max-width: 1120px;
-  margin: 35px auto 60px;
-  padding: 32px;
   background: #fff;
-  border: 1px solid #edf0f3;
-  border-radius: 16px;
-  box-shadow: 0 8px 30px rgba(25, 45, 65, 0.06);
 }
 
-/* ============================= */
-/* COURSE IMAGE */
-/* ============================= */
+.course-detail-section {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.5fr);
+  gap: 30px;
+  align-items: start;
+}
 
-.course-intro-image {
-  display: block;
+.course-thumbnail img,
+.course-thumbnail-placeholder {
   width: 100%;
-  max-height: 380px;
+  min-height: 220px;
+  max-height: 330px;
   object-fit: cover;
   border-radius: 12px;
-  margin-bottom: 28px;
 }
 
-/* ============================= */
-/* COURSE HEADING */
-/* ============================= */
-
-.course-heading {
-  margin-bottom: 25px;
+.course-thumbnail-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #287e9f;
+  background: #eaf5f8;
+  font-size: 4rem;
 }
 
-.course-category {
-  display: inline-block;
-  padding: 6px 12px;
-  margin-bottom: 12px;
-  color: #267d9f;
-  background: #eaf6fa;
-  border-radius: 20px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
-}
-
-.course-heading h2 {
-  margin: 0 0 12px;
+.course-detail-info h1 {
+  margin: 0 0 14px;
   color: #203344;
   font-size: 2rem;
   line-height: 1.3;
 }
 
-.course-full-desc {
-  max-width: 900px;
-  margin: 0;
+.course-description {
   color: #687580;
-  font-size: 0.98rem;
-  line-height: 1.75;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  white-space: pre-line;
 }
 
-/* ============================= */
-/* COURSE META */
-/* ============================= */
-
-.course-meta {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 13px;
-  margin: 28px 0 35px;
+.course-price {
+  margin-top: 12px;
+  color: #203344;
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
-.course-meta-item {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  padding: 15px 17px;
-  background: #f5f7f9;
-  border: 1px solid #edf0f3;
-  border-radius: 10px;
-  min-width: 0;
-}
-
-.course-meta-item span {
-  color: #7b8790;
-  font-size: 0.78rem;
-}
-
-.course-meta-item strong {
-  color: #263746;
-  font-size: 0.95rem;
-  overflow-wrap: anywhere;
-}
-
-/* ============================= */
-/* PURCHASE SECTION */
-/* ============================= */
-
-.course-purchase-section {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin-top: 30px;
-  padding: 24px;
-  background: #fff9f0;
-  border: 1px solid #f6e3c6;
-  border-radius: 12px;
-}
-
-.course-purchase-section h3 {
-  margin: 0 0 7px;
-  color: #293b49;
-  font-size: 1.12rem;
-}
-
-.course-purchase-section p {
-  margin: 0;
-  color: #737d85;
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.course-purchase-btn {
-  flex-shrink: 0;
-  padding: 12px 24px;
+.purchase-button,
+.create-batch-button {
+  padding: 11px 20px;
   color: #fff;
-  background: linear-gradient(135deg, #ff9800, #f36b32);
+  background: #2785a6;
   border: none;
-  border-radius: 25px;
-  font-size: 0.92rem;
+  border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.course-purchase-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 18px rgba(255, 133, 40, 0.25);
+.purchase-button:hover,
+.create-batch-button:hover {
+  background: #176d8c;
 }
 
-/* ============================= */
-/* BATCH SECTION */
-/* ============================= */
+.course-access-message {
+  margin-top: 20px;
+  padding: 12px 15px;
+  color: #187345;
+  background: #eaf7ef;
+  border-radius: 8px;
+}
 
-.course-batches-section {
-  margin-top: 38px;
+/* =========================================
+   BATCH MANAGEMENT SECTION
+========================================= */
+
+.batch-section {
+  margin-top: 42px;
   padding-top: 30px;
   border-top: 1px solid #edf0f3;
 }
 
-.course-section-heading {
+.batch-section-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
+  gap: 18px;
   margin-bottom: 22px;
 }
 
-.course-section-eyebrow {
-  color: #3285a4;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-}
-
-.course-section-heading h3 {
-  margin: 6px 0;
+.batch-section-heading h2 {
+  margin: 0 0 7px;
   color: #253949;
-  font-size: 1.45rem;
+  font-size: 1.5rem;
 }
 
-.course-section-heading p {
+.batch-section-heading p {
   margin: 0;
   color: #7b858e;
   font-size: 0.88rem;
   line-height: 1.5;
 }
 
-.course-batch-count {
-  flex-shrink: 0;
-  padding: 7px 13px;
-  color: #287d9d;
-  background: #edf7fa;
-  border-radius: 20px;
-  font-size: 0.82rem;
+.batch-error {
+  margin: 14px 0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+/* =========================================
+   CREATE AND EDIT FORMS
+========================================= */
+
+.batch-management-form,
+.batch-editor,
+.batch-roster {
+  margin: 18px 0;
+  padding: 22px;
+  background: #f8fafb;
+  border: 1px solid #e4eaee;
+  border-radius: 12px;
+}
+
+.batch-management-form h3,
+.batch-editor h4,
+.batch-roster h4 {
+  margin: 0 0 18px;
+  color: #263949;
+}
+
+.batch-management-form label,
+.batch-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 15px;
+  color: #40515e;
+  font-size: 0.87rem;
   font-weight: 600;
 }
 
-/* ============================= */
-/* BATCH GRID */
-/* ============================= */
+.batch-management-form input,
+.batch-management-form textarea,
+.batch-management-form select,
+.batch-editor input,
+.batch-editor textarea,
+.batch-roster select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  color: #263746;
+  background: #fff;
+  border: 1px solid #d8e0e5;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 400;
+}
 
-.course-batches-grid {
+.batch-management-form textarea,
+.batch-editor textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.batch-management-form select[multiple] {
+  min-height: 125px;
+}
+
+.batch-management-form small {
+  color: #7b858e;
+  font-size: 0.76rem;
+  font-weight: 400;
+}
+
+.batch-form-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.batch-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.batch-form-actions button,
+.batch-add-student button {
+  padding: 10px 16px;
+  color: #fff;
+  background: #2785a6;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.batch-form-actions button:last-child {
+  color: #46545e;
+  background: #e9eef1;
+}
+
+.batch-form-actions button:disabled,
+.batch-add-student button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   BATCH CARDS
+========================================= */
+
+.batch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
   gap: 18px;
 }
 
-.course-batch-card {
-  display: flex;
-  flex-direction: column;
+.batch-card {
   min-width: 0;
   padding: 20px;
   background: #fff;
-  border: 1px solid #e8edf1;
-  border-radius: 13px;
+  border: 1px solid #e4eaee;
+  border-radius: 12px;
   box-shadow: 0 3px 12px rgba(25, 45, 65, 0.045);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.course-batch-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(25, 45, 65, 0.08);
+.batch-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
-.batch-card-top {
+.batch-card-header h3 {
+  margin: 0 0 9px;
+  color: #263949;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.batch-status.active {
+  color: #187345;
+  background: #e8f7ee;
+}
+
+.batch-status.inactive {
+  color: #8b4b35;
+  background: #fff0e9;
+}
+
+.batch-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 16px 0;
+}
+
+.batch-card-details p {
+  margin: 0;
+  color: #687580;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.batch-card-details strong {
+  color: #354957;
+}
+
+.batch-live-status {
+  margin: 12px 0;
+  color: #78838b;
+  font-size: 0.85rem;
+}
+
+.live-indicator {
+  color: #18834a;
+  font-weight: 700;
+}
+
+.batch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.batch-actions button,
+.batch-roster li button {
+  padding: 9px 12px;
+  color: #fff;
+  background: #2785a6;
+  border: none;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.batch-actions button:hover,
+.batch-roster li button:hover {
+  background: #176d8c;
+}
+
+.batch-actions button:last-child {
+  color: #a43c35;
+  background: #fff0ef;
+}
+
+.batch-actions button:disabled,
+.batch-roster li button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.batch-actions p {
+  margin: 0;
+  color: #77838c;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   STUDENT ROSTER
+========================================= */
+
+.batch-add-student {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.batch-add-student select {
+  flex: 1;
+}
+
+.batch-roster ul {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.batch-roster li {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 17px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #e8edf1;
+  border-radius: 7px;
 }
 
-.batch-card-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  color: #287e9f;
-  background: #eaf5f8;
-  border-radius: 11px;
-  font-size: 1.55rem;
-}
-
-.batch-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-}
-
-.status-live {
-  color: #18834a;
-  background: #e8f7ee;
-}
-
-.status-ending {
-  color: #a46a12;
-  background: #fff4df;
-}
-
-.status-offline {
-  color: #6d7780;
-  background: #f0f2f4;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  background: #20a35a;
-  border-radius: 50%;
-  animation: batch-live-pulse 1.5s infinite;
-}
-
-@keyframes batch-live-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(32, 163, 90, 0.35);
-  }
-
-  70% {
-    box-shadow: 0 0 0 6px rgba(32, 163, 90, 0);
-  }
-
-  100% {
-    box-shadow: 0 0 0 0 rgba(32, 163, 90, 0);
-  }
-}
-
-.course-batch-card h4 {
-  margin: 0 0 17px;
-  color: #263949;
-  font-size: 1.05rem;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-
-/* ============================= */
-/* BATCH INFORMATION */
-/* ============================= */
-
-.batch-information {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.batch-information p {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin: 0;
-}
-
-.batch-information p span {
-  color: #8a949c;
-  font-size: 0.76rem;
-}
-
-.batch-information p strong {
-  color: #3b4b58;
-  font-size: 0.88rem;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-/* ============================= */
-/* BATCH ACTIONS */
-/* ============================= */
-
-.batch-card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid #f0f2f4;
-}
-
-.batch-primary-btn,
-.batch-secondary-btn,
-.batch-end-btn {
-  flex: 1;
-  min-width: 110px;
-  padding: 10px 13px;
-  border: none;
-  border-radius: 8px;
+.batch-roster li span {
+  min-width: 0;
+  color: #40515e;
   font-size: 0.83rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
+  overflow-wrap: anywhere;
 }
 
-.batch-primary-btn {
-  color: #fff;
-  background: #2785a6;
-}
-
-.batch-primary-btn:hover:not(:disabled) {
-  background: #176d8c;
-  transform: translateY(-1px);
-}
-
-.batch-secondary-btn {
-  color: #68747d;
-  background: #edf0f2;
-  cursor: not-allowed;
-}
-
-.batch-end-btn {
-  color: #b33a36;
+.batch-roster li button {
+  flex-shrink: 0;
+  color: #a43c35;
   background: #fff0ef;
 }
 
-.batch-end-btn:hover:not(:disabled) {
-  background: #ffdedb;
-}
-
-.batch-primary-btn:disabled,
-.batch-end-btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-
-/* ============================= */
-/* LOADING, ERROR AND EMPTY STATES */
-/* ============================= */
-
-.course-page-message {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 60vh;
-  padding: 25px;
-  color: #687580;
-  font-size: 1rem;
-  text-align: center;
-}
-
-.batch-state-message {
+.no-batches-message {
   padding: 25px 18px;
   color: #77838c;
   background: #f7f9fa;
@@ -471,156 +412,74 @@
   text-align: center;
 }
 
-.batch-error,
-.course-error-message {
-  color: #b3261e;
-  background: #fff0ef;
-  border: 1px solid #f3c4c0;
-}
-
-.course-error-message {
-  margin: 18px 0;
-  padding: 13px 16px;
-  border-radius: 8px;
-  font-size: 0.88rem;
-}
-
-/* ============================= */
-/* RESPONSIVE */
-/* ============================= */
-
-@media (max-width: 900px) {
-  .course-meta {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+/* =========================================
+   RESPONSIVE BATCH MANAGEMENT
+========================================= */
 
 @media (max-width: 768px) {
-  .course-navbar {
-    padding: 12px 18px;
+  .course-detail-section {
+    grid-template-columns: 1fr;
   }
 
-  .course-nav-logo {
-    height: 37px;
-  }
-
-  .course-nav-title {
-    font-size: 1.05rem;
-    letter-spacing: 1px;
-  }
-
-  .course-intro-content {
-    width: calc(100% - 30px);
-    margin: 20px auto 40px;
-    padding: 22px;
-  }
-
-  .course-intro-image {
+  .course-thumbnail img,
+  .course-thumbnail-placeholder {
+    min-height: 180px;
     max-height: 250px;
   }
 
-  .course-heading h2 {
+  .course-detail-info h1 {
     font-size: 1.65rem;
   }
 
-  .course-section-heading h3 {
-    font-size: 1.25rem;
+  .batch-section-heading {
+    align-items: flex-start;
   }
 
-  .course-batches-grid {
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  .batch-grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 520px) {
-  .course-navbar {
-    padding: 10px 12px;
+  .course-navbar-brand {
+    gap: 7px;
+    font-size: 0.95rem;
   }
 
-  .course-nav-logo {
-    height: 31px;
+  .course-navbar-brand img {
+    height: 32px;
   }
 
-  .course-nav-title {
-    font-size: 0.88rem;
-    letter-spacing: 0.5px;
-  }
-
-  .course-back-btn {
+  .back-button {
     padding: 7px 11px;
     font-size: 0.78rem;
   }
 
-  .course-intro-content {
-    width: calc(100% - 20px);
-    margin: 12px auto 30px;
-    padding: 16px;
-    border-radius: 12px;
-  }
-
-  .course-intro-image {
-    max-height: 190px;
-    margin-bottom: 20px;
-  }
-
-  .course-heading h2 {
-    font-size: 1.4rem;
-  }
-
-  .course-full-desc {
-    font-size: 0.88rem;
-  }
-
-  .course-meta {
-    gap: 9px;
-    margin: 22px 0 28px;
-  }
-
-  .course-meta-item {
-    padding: 12px;
-  }
-
-  .course-meta-item span {
-    font-size: 0.7rem;
-  }
-
-  .course-meta-item strong {
-    font-size: 0.83rem;
-  }
-
-  .course-purchase-section {
-    align-items: stretch;
+  .batch-section-heading {
     flex-direction: column;
-    padding: 18px;
   }
 
-  .course-purchase-btn {
+  .create-batch-button {
     width: 100%;
   }
 
-  .course-section-heading {
-    align-items: flex-start;
+  .batch-management-form,
+  .batch-editor,
+  .batch-roster {
+    padding: 15px;
   }
 
-  .course-section-heading h3 {
-    font-size: 1.15rem;
-  }
-
-  .course-section-heading p {
-    font-size: 0.8rem;
-  }
-
-  .course-batch-count {
-    padding: 6px 9px;
-    font-size: 0.72rem;
-  }
-
-  .course-batches-grid {
+  .batch-form-row {
     grid-template-columns: 1fr;
-    gap: 13px;
+    gap: 0;
   }
 
-  .course-batch-card {
-    padding: 17px;
+  .batch-add-student {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .batch-roster li {
+    align-items: flex-start;
   }
 }

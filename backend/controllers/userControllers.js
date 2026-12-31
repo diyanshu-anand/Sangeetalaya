@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 import User from "../models/User.js";
 import Batch from "../models/batch.js";
@@ -8,30 +7,22 @@ import Batch from "../models/batch.js";
 // Teacher: students in their active batches
 export const getStudents = async (req, res) => {
     try {
-        let studentFilter = { role: "STUDENT" };
-
-        if (req.user.role === "TEACHER") {
-            const studentIds = await Batch.distinct("studentIds", {
-                teacherId: req.user._id,
-                active: true,
-            });
-
-            studentFilter._id = { $in: studentIds };
-        }
-
-        const students = await User.find(studentFilter)
+        const students = await User.find({
+            role: "STUDENT"
+        })
             .select("name email studentType createdAt")
             .sort({ createdAt: -1 })
             .lean();
 
         return res.status(200).json({
             count: students.length,
-            students,
+            students
         });
     } catch (error) {
-        console.error("Get students error:", error);
+        console.error("Fetch students error:", error);
+
         return res.status(500).json({
-            error: "Unable to fetch students",
+            error: "Unable to fetch students"
         });
     }
 };

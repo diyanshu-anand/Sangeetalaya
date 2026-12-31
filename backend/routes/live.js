@@ -1,24 +1,37 @@
-﻿import express from "express";
+﻿
+import express from "express";
 import LiveClass from "../models/LiveClass.js";
 import Batch from "../models/batch.js";
 import ClassAttendance from "../models/ClassAttendance.js";
+
 import { protect } from "../middleware/auth.js";
 import { requireRole } from "../middleware/roles.js";
-import Usercourse from "../models/Usercourse.js";
+
 import {
     ensureRoom,
     createJoinToken,
     getWsUrl
 } from "../utils/livekit.js";
-import { finalizeClass } from "../utils/liveClassService.js";
 
+import { finalizeClass } from "../utils/liveClassService.js";
 
 const liveRouter = express.Router();
 
-// Check whether the user is allowed in this class.
-// Returns "teacher" | "student" | null
+// --------------------------------------------------
+// CHECK CLASS ACCESS
+//
+// ADMIN: all classes
+// TEACHER: own classes
+// STUDENT: active assigned batch membership
+//
+// Batch membership alone grants student live access.
+// No separate course purchase check.
+// --------------------------------------------------
+
 async function accessFor(user, cls) {
-    if (user.role === "ADMIN") return "teacher";
+    if (user.role === "ADMIN") {
+        return "teacher";
+    }
 
     if (
         user.role === "TEACHER" &&
@@ -28,22 +41,13 @@ async function accessFor(user, cls) {
     }
 
     if (user.role === "STUDENT") {
-        const batch = await Batch.findOne({
+        const assignedBatch = await Batch.exists({
             _id: cls.batchId,
             studentIds: user._id,
             active: true
-        }).select("courseId");
-
-        if (!batch || !batch.courseId) {
-            return null;
-        }
-
-        const hasPurchasedCourse = await Usercourse.exists({
-            userId: user._id,
-            courseId: batch.courseId
         });
 
-        if (hasPurchasedCourse) {
+        if (assignedBatch) {
             return "student";
         }
     }
@@ -51,7 +55,12 @@ async function accessFor(user, cls) {
     return null;
 }
 
-/* ---------- TEACHER: start or resume a class ---------- */
+// --------------------------------------------------
+// TEACHER / ADMIN: START OR RESUME A CLASS
+// POST /api/live/start
+//
+// Every batch gets its own independent LiveKit room.
+// --------------------------------------------------
 
 liveRouter.post(
     "/start",
@@ -60,6 +69,12 @@ liveRouter.post(
     async (req, res) => {
         try {
             const { batchId } = req.body;
+
+            if (!batchId) {
+                return res.status(400).json({
+                    error: "Batch ID is required"
+                });
+            }
 
             const batch = await Batch.findById(batchId);
 
@@ -78,7 +93,6 @@ liveRouter.post(
                 });
             }
 
-            // Resume an existing live class if available.
             let cls = await LiveClass.findOne({
                 batchId,
                 status: { $in: ["LIVE", "ENDING"] }
@@ -102,21 +116,28 @@ liveRouter.post(
                 });
             }
 
-            res.status(201).json({
+            return res.status(201).json({
                 liveClassId: cls._id
             });
 
         } catch (err) {
-            console.error(err);
+            console.error("Start live class error:", err);
 
-            res.status(500).json({
+            return res.status(500).json({
                 error: "Could not start class"
             });
         }
     }
 );
 
-/* ---------- EVERYONE: get batches available to the user ---------- */
+// --------------------------------------------------
+// ALL AUTHORIZED USERS: GET AVAILABLE BATCHES
+// GET /api/live/my-batches
+//
+// STUDENT: assigned active batches only.
+// TEACHER: own active batches only.
+// ADMIN: all active batches.
+// --------------------------------------------------
 
 liveRouter.get("/my-batches", protect, async (req, res) => {
     try {
@@ -140,48 +161,35 @@ liveRouter.get("/my-batches", protect, async (req, res) => {
             });
         }
 
-        let batches = await Batch.find(filter)
-
+        const batches = await Batch.find(filter)
             .select("name teacherId schedule courseId")
             .populate("teacherId", "name")
-            .populate("courseId", "title");
+            .populate("courseId", "title")
+            .sort({ createdAt: -1 });
 
-// Students must have verified course access.
-            if (req.user.role === "STUDENT") {
-                const purchasedCourses = await Usercourse.find({
-                    userId: req.user._id
-                }).distinct("courseId");
+        return res.json({ batches });
 
-                const purchasedCourseIds = new Set(
-                purchasedCourses.map(id => String(id))
-            );
-
-            batches = batches.filter(batch =>
-            batch.courseId &&
-            purchasedCourseIds.has(String(batch.courseId._id))
-        );
-        }
-
-        res.json({ batches });
     } catch (err) {
         console.error("Could not load user batches:", err);
 
-        res.status(500).json({
+        return res.status(500).json({
             error: "Could not load batches"
         });
     }
 });
 
-/* ---------- HOME SCREEN: get active classes ---------- */
+// --------------------------------------------------
+// GET ACTIVE CLASSES
+// GET /api/live/active
+//
+// Only classes from batches the user can access.
+// --------------------------------------------------
 
 liveRouter.get("/active", protect, async (req, res) => {
     try {
         let batchFilter;
 
         if (req.user.role === "STUDENT") {
-
-            // Both ONLINE and PHYSICAL students
-            // can see classes from their assigned active batches.
             const batches = await Batch.find({
                 studentIds: req.user._id,
                 active: true
@@ -192,7 +200,6 @@ liveRouter.get("/active", protect, async (req, res) => {
             };
 
         } else if (req.user.role === "TEACHER") {
-
             const batches = await Batch.find({
                 teacherId: req.user._id,
                 active: true
@@ -203,11 +210,9 @@ liveRouter.get("/active", protect, async (req, res) => {
             };
 
         } else if (req.user.role === "ADMIN") {
-
             batchFilter = { $exists: true };
 
         } else {
-
             return res.status(403).json({
                 error: "Not authorized"
             });
@@ -221,18 +226,24 @@ liveRouter.get("/active", protect, async (req, res) => {
             .select("batchId status startedAt endsAt");
 
         // Never expose room names or LiveKit tokens here.
-        res.json({ classes });
+        return res.json({ classes });
 
     } catch (err) {
-        console.error(err);
+        console.error("Fetch active classes error:", err);
 
-        res.status(500).json({
+        return res.status(500).json({
             error: "Could not load live classes"
         });
     }
 });
 
-/* ---------- JOIN: verify access and generate LiveKit token ---------- */
+// --------------------------------------------------
+// JOIN LIVE CLASS
+// POST /api/live/:id/join
+//
+// Access is checked every time a user joins.
+// Removing batch membership revokes future joins.
+// --------------------------------------------------
 
 liveRouter.post("/:id/join", protect, async (req, res) => {
     try {
@@ -263,22 +274,25 @@ liveRouter.post("/:id/join", protect, async (req, res) => {
             userId: req.user._id
         });
 
-        res.json({
+        return res.json({
             token,
             wsUrl: getWsUrl(),
             role: who
         });
 
     } catch (err) {
-        console.error(err);
+        console.error("Join live class error:", err);
 
-        res.status(500).json({
+        return res.status(500).json({
             error: "Could not join class"
         });
     }
 });
 
-/* ---------- TEACHER: end class gracefully ---------- */
+// --------------------------------------------------
+// TEACHER / ADMIN: END CLASS
+// POST /api/live/:id/end
+// --------------------------------------------------
 
 liveRouter.post(
     "/:id/end",
@@ -302,29 +316,32 @@ liveRouter.post(
 
             const updated = await finalizeClass(cls._id);
 
-                if (!updated) {
+            if (!updated) {
                 return res.status(409).json({
                     error: "Class has already ended or is being finalized"
                 });
             }
 
-            res.json({
-            status: updated.status,
+            return res.json({
+                status: updated.status,
                 endedAt: updated.endedAt,
-                 notesWindowEndsAt: updated.notesWindowEndsAt
+                notesWindowEndsAt: updated.notesWindowEndsAt
             });
 
         } catch (err) {
-            console.error(err);
+            console.error("End live class error:", err);
 
-            res.status(500).json({
+            return res.status(500).json({
                 error: "Could not end class"
             });
         }
     }
 );
 
-/* ---------- EVERYONE: check class status ---------- */
+// --------------------------------------------------
+// CHECK CLASS STATUS
+// GET /api/live/:id/status
+// --------------------------------------------------
 
 liveRouter.get("/:id/status", protect, async (req, res) => {
     try {
@@ -342,7 +359,7 @@ liveRouter.get("/:id/status", protect, async (req, res) => {
             });
         }
 
-        res.json({
+        return res.json({
             status: cls.status,
             endsAt: cls.endsAt,
             endedAt: cls.endedAt,
@@ -351,9 +368,9 @@ liveRouter.get("/:id/status", protect, async (req, res) => {
         });
 
     } catch (err) {
-        console.error(err);
+        console.error("Check live class status error:", err);
 
-        res.status(500).json({
+        return res.status(500).json({
             error: "Could not load status"
         });
     }
