@@ -263,9 +263,15 @@ export default function CourseIntro() {
             return;
         }
 
-        if (!Number.isFinite(price) || price <= 0) {
+        /*if (!Number.isFinite(price) || price <= 0) {
             setBatchError("Batch price must be greater than zero.");
             return;
+        }
+        */
+       // TC-05: Allow free batches with a price of zero
+        if (!Number.isFinite(price) || price < 0) {
+          setBatchError("Batch price must be zero or greater.");
+          return;
         }
 
         if (!Number.isInteger(maxCapacity) || maxCapacity < 1) {
@@ -336,10 +342,17 @@ export default function CourseIntro() {
             setBatchError("Batch name is required.");
             return;
         }
-
+        /*
         if (!Number.isFinite(price) || price <= 0) {
             setBatchError("Batch price must be greater than zero.");
             return;
+        }
+        */
+
+        // TC-05: Allow editing a batch to a free price
+        if (!Number.isFinite(price) || price < 0) {
+          setBatchError("Batch price must be zero or greater.");
+          return;
         }
 
         if (!Number.isInteger(maxCapacity) || maxCapacity < 1) {
@@ -679,171 +692,340 @@ export default function CourseIntro() {
                         )}
 
                         {isManager && showCreateForm && (
-                            <form
-                                className="batch-management-form"
-                                onSubmit={handleCreateBatch}
+    <form
+        className="batch-management-form batch-create-form"
+        onSubmit={handleCreateBatch}
+    >
+        <div className="batch-form-header">
+            <div>
+                <span className="batch-form-eyebrow">NEW BATCH</span>
+                <h3>Create a new batch</h3>
+                <p>
+                    Set up the batch details and choose who will
+                    manage and attend it.
+                </p>
+            </div>
+            <span className="batch-form-required-note">
+                * Required fields
+            </span>
+        </div>
+
+        {/* SECTION 01: BATCH INFORMATION */}
+        <section
+            className="batch-form-section"
+            aria-labelledby="create-batch-information"
+        >
+            <div className="batch-form-section-heading">
+                <span className="batch-form-step">01</span>
+                <div>
+                    <h4 id="create-batch-information">
+                        Batch information
+                    </h4>
+                    <p>
+                        Give this batch a clear name and optional details.
+                    </p>
+                </div>
+            </div>
+
+            <div className="batch-form-fields">
+                <label className="batch-form-field batch-form-field-full">
+                    <span>
+                        Batch name <span className="batch-required">*</span>
+                    </span>
+                    <input
+                        type="text"
+                        value={createForm.name}
+                        placeholder="e.g. Beginner Vocal - Batch 2"
+                        onChange={(event) =>
+                            setCreateForm((previous) => ({
+                                ...previous,
+                                name: event.target.value
+                            }))
+                        }
+                        required
+                    />
+                    <small>
+                        Use a name that students can easily recognise.
+                    </small>
+                </label>
+
+                <label className="batch-form-field batch-form-field-full">
+                    <span>Description</span>
+                    <textarea
+                        value={createForm.description}
+                        placeholder="Optional batch description"
+                        onChange={(event) =>
+                            setCreateForm((previous) => ({
+                                ...previous,
+                                description: event.target.value
+                            }))
+                        }
+                    />
+                </label>
+
+                <label className="batch-form-field batch-form-field-full">
+                    <span>Schedule</span>
+                    <input
+                        type="text"
+                        value={createForm.schedule}
+                        placeholder="e.g. Monday and Wednesday, 5 PM"
+                        onChange={(event) =>
+                            setCreateForm((previous) => ({
+                                ...previous,
+                                schedule: event.target.value
+                            }))
+                        }
+                    />
+                    <small>
+                        You can update the schedule later.
+                    </small>
+                </label>
+            </div>
+        </section>
+
+        {/* SECTION 02: BATCH SETTINGS */}
+        <section
+            className="batch-form-section"
+            aria-labelledby="create-batch-settings"
+        >
+            <div className="batch-form-section-heading">
+                <span className="batch-form-step">02</span>
+                <div>
+                    <h4 id="create-batch-settings">Batch settings</h4>
+                    <p>
+                        Set the batch price and maximum student capacity.
+                    </p>
+                </div>
+            </div>
+
+            <div className="batch-form-fields batch-form-fields-two">
+                <label className="batch-form-field">
+                    <span>
+                        Batch price (₹){" "}
+                        <span className="batch-required">*</span>
+                    </span>
+                    <input
+                        type="number"
+                        /* Old minimum: min="1" — preserved for TC-05 */
+                        min="0"
+                        step="1"
+                        value={createForm.price}
+                        placeholder="Enter amount"
+                        onChange={(event) =>
+                            setCreateForm((previous) => ({
+                                ...previous,
+                                price: event.target.value
+                            }))
+                        }
+                        required
+                    />
+                    {/*<small>Enter an amount greater than zero.</small>*/}
+                    <small>Enter 0 for a free batch, or a positive amount for a paid batch.</small>
+                </label>
+
+                <label className="batch-form-field">
+                    <span>
+                        Maximum students{" "}
+                        <span className="batch-required">*</span>
+                    </span>
+                    <input
+                        type="number"
+                        min="1"
+                        step="1"
+                        value={createForm.maxCapacity}
+                        onChange={(event) =>
+                            setCreateForm((previous) => ({
+                                ...previous,
+                                maxCapacity: event.target.value
+                            }))
+                        }
+                        required
+                    />
+                    <small>
+                        Maximum students allowed in this batch.
+                    </small>
+                </label>
+            </div>
+        </section>
+
+        {/* SECTION 03: ASSIGNMENTS */}
+        <section
+            className="batch-form-section"
+            aria-labelledby="create-batch-assignments"
+        >
+            <div className="batch-form-section-heading">
+                <span className="batch-form-step">03</span>
+                <div>
+                    <h4 id="create-batch-assignments">Assignments</h4>
+                    <p>
+                        Choose the teacher and students for this batch.
+                    </p>
+                </div>
+            </div>
+
+            <div className="batch-form-fields">
+                {isAdmin && (
+                    <label className="batch-form-field batch-form-field-full">
+                        <span>
+                            Assign teacher{" "}
+                            <span className="batch-required">*</span>
+                        </span>
+                        <select
+                            value={createForm.teacherId}
+                            onChange={(event) =>
+                                setCreateForm((previous) => ({
+                                    ...previous,
+                                    teacherId: event.target.value
+                                }))
+                            }
+                            required
+                        >
+                            <option value="">Select teacher</option>
+                            {teachers.map((teacher) => (
+                                <option
+                                    key={teacher._id}
+                                    value={teacher._id}
+                                >
+                                    {teacher.name} ({teacher.email})
+                                </option>
+                            ))}
+                        </select>
+                    </label>
+                )}
+
+{/* OLD TC-02 STUDENT SELECTION - PRESERVED
+    This native multiple-select required keyboard interaction.
+
+                <label className="batch-form-field batch-form-field-full">
+                    <span>
+                        Assign students{" "}
+                        <span className="batch-form-optional">
+                            (Optional)
+                        </span>
+                    </span>
+                    <select
+                        multiple
+                        size={5}
+                        value={createForm.studentIds}
+                        onChange={(event) => {
+                            const selected = Array.from(
+                                event.target.selectedOptions
+                            ).map((option) => option.value);
+
+                            setCreateForm((previous) => ({
+                                ...previous,
+                                studentIds: selected
+                            }));
+                        }}
+                    >
+                        {students.map((student) => (
+                            <option
+                                key={student._id}
+                                value={student._id}
                             >
-                                <h3>Create a new batch</h3>
+                                {student.name} ({student.email})
+                            </option>
+                        ))}
+                    </select>
+                    <small>
+                        Hold Ctrl while selecting multiple students.
+                        Touch-friendly selection will be handled in TC-03.
+                    </small>
+                </label>
 
-                                <label>
-                                    Batch name *
-                                    <input
-                                        type="text"
-                                        value={createForm.name}
-                                        placeholder="e.g. Beginner Vocal - Batch 2"
-                                        onChange={(event) =>
-                                            setCreateForm((previous) => ({
-                                                ...previous,
-                                                name: event.target.value
-                                            }))
-                                        }
-                                        required
-                                    />
-                                </label>
+                */}
 
-                                <label>
-                                    Description
-                                    <textarea
-                                        value={createForm.description}
-                                        placeholder="Optional batch description"
-                                        onChange={(event) =>
-                                            setCreateForm((previous) => ({
-                                                ...previous,
-                                                description: event.target.value
-                                            }))
-                                        }
-                                    />
-                                </label>
+{/* NEW TC-03 TOUCH-FRIENDLY STUDENT SELECTION */}
+                <div className="batch-form-field batch-form-field-full student-selection-field">
+    <span>
+        Assign students{" "}
+        <span className="batch-form-optional">(Optional)</span>
+    </span>
 
-                                <label>
-                                    Schedule
-                                    <input
-                                        type="text"
-                                        value={createForm.schedule}
-                                        placeholder="e.g. Monday and Wednesday, 5 PM"
-                                        onChange={(event) =>
-                                            setCreateForm((previous) => ({
-                                                ...previous,
-                                                schedule: event.target.value
-                                            }))
-                                        }
-                                    />
-                                </label>
+    <p className="student-selection-help">
+        Tap a student's checkbox to select or deselect them.
+        You can select multiple students.
+    </p>
 
-                                <div className="batch-form-row">
-                                    <label>
-                                        Batch price (₹) *
-                                        <input
-                                            type="number"
-                                            min="1"
-                                            step="1"
-                                            value={createForm.price}
-                                            onChange={(event) =>
-                                                setCreateForm((previous) => ({
-                                                    ...previous,
-                                                    price: event.target.value
-                                                }))
-                                            }
-                                            required
-                                        />
-                                    </label>
+    <div className="student-selection-summary">
+        {createForm.studentIds.length} of {students.length} students selected
+    </div>
 
-                                    <label>
-                                        Maximum students *
-                                        <input
-                                            type="number"
-                                            min="1"
-                                            step="1"
-                                            value={createForm.maxCapacity}
-                                            onChange={(event) =>
-                                                setCreateForm((previous) => ({
-                                                    ...previous,
-                                                    maxCapacity: event.target.value
-                                                }))
-                                            }
-                                            required
-                                        />
-                                    </label>
-                                </div>
+    <div className="student-selection-list">
+        {students.length === 0 ? (
+            <p className="student-selection-empty">
+                No registered students available.
+            </p>
+        ) : (
+            students.map((student) => {
+                const studentId = String(student._id);
+                const isSelected =
+                    createForm.studentIds.includes(studentId);
 
-                                {isAdmin && (
-                                    <label>
-                                        Assign teacher *
-                                        <select
-                                            value={createForm.teacherId}
-                                            onChange={(event) =>
-                                                setCreateForm((previous) => ({
-                                                    ...previous,
-                                                    teacherId: event.target.value
-                                                }))
-                                            }
-                                            required
-                                        >
-                                            <option value="">Select teacher</option>
-                                            {teachers.map((teacher) => (
-                                                <option
-                                                    key={teacher._id}
-                                                    value={teacher._id}
-                                                >
-                                                    {teacher.name} ({teacher.email})
-                                                </option>
-                                            ))}
-                                        </select>
-                                    </label>
-                                )}
+                return (
+                    <label
+                        key={studentId}
+                        className={`student-selection-item ${
+                            isSelected ? "selected" : ""
+                        }`}
+                    >
+                        <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={(event) => {
+                                const checked = event.target.checked;
 
-                                <label>
-                                    Assign students (optional)
-                                    <select
-                                        multiple
-                                        size={5}
-                                        value={createForm.studentIds}
-                                        onChange={(event) => {
-                                            const selected = Array.from(
-                                                event.target.selectedOptions
-                                            ).map((option) => option.value);
+                                setCreateForm((previous) => ({
+                                    ...previous,
+                                    studentIds: checked
+                                        ? [
+                                            ...previous.studentIds,
+                                            studentId
+                                        ]
+                                        : previous.studentIds.filter(
+                                            (selectedId) =>
+                                                selectedId !== studentId
+                                        )
+                                }));
+                            }}
+                        />
 
-                                            setCreateForm((previous) => ({
-                                                ...previous,
-                                                studentIds: selected
-                                            }));
-                                        }}
-                                    >
-                                        {students.map((student) => (
-                                            <option
-                                                key={student._id}
-                                                value={student._id}
-                                            >
-                                                {student.name} ({student.email})
-                                            </option>
-                                        ))}
-                                    </select>
-                                    <small>
-                                        Hold Ctrl while selecting multiple students.
-                                    </small>
-                                </label>
+                        <span className="student-selection-details">
+                            <strong>{student.name}</strong>
+                            <small>{student.email}</small>
+                        </span>
+                    </label>
+                );
+            })
+        )}
+    </div>
+</div>
 
-                                <div className="batch-form-actions">
-                                    <button
-                                        type="submit"
-                                        disabled={saving}
-                                    >
-                                        {saving ? "Creating..." : "Create Batch"}
-                                    </button>
 
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            setShowCreateForm(false);
-                                            setCreateForm(initialCreateForm);
-                                        }}
-                                        disabled={saving}
-                                    >
-                                        Cancel
-                                    </button>
-                                </div>
-                            </form>
-                        )}
+            </div>
+        </section>
+
+        <div className="batch-form-actions">
+            <button
+                type="submit"
+                disabled={saving}
+            >
+                {saving ? "Creating..." : "Create Batch"}
+            </button>
+
+            <button
+                type="button"
+                onClick={() => {
+                    setShowCreateForm(false);
+                    setCreateForm(initialCreateForm);
+                }}
+                disabled={saving}
+            >
+                Cancel
+            </button>
+        </div>
+    </form>
+)}
 
                         {batchLoading ? (
                             <p>Loading batches...</p>
@@ -1084,7 +1266,8 @@ export default function CourseIntro() {
                                                             Price (₹)
                                                             <input
                                                                 type="number"
-                                                                min="1"
+                                                                /* Old minimum: min="1" — preserved for TC-05 */
+                                                                min="0"
                                                                 value={editForm.price}
                                                                 onChange={(event) =>
                                                                     setEditForm((previous) => ({

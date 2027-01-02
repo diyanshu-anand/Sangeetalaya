@@ -1,4 +1,3 @@
-
 import express from "express";
 import mongoose from "mongoose";
 
@@ -198,11 +197,21 @@ router.post(
                 });
             }
 
-            if (!Number.isFinite(price) || price <= 0) {
+            /*if (!Number.isFinite(price) || price <= 0) {
                 return res.status(400).json({
                     error: "Batch price must be greater than zero"
                 });
-            }
+            }*/
+
+            if (
+                typeof price !== "number" ||
+                !Number.isFinite(price) ||
+                price < 0
+            ) {
+                return res.status(400).json({
+                error: "Batch price must be zero or greater"
+            });
+        }
 
             const capacity =
                 maxCapacity === undefined ? 5 : maxCapacity;
@@ -395,12 +404,24 @@ router.patch(
                 });
             }
 
-            if (
+            /*if (
                 updates.price !== undefined &&
                 (!Number.isFinite(updates.price) || updates.price <= 0)
             ) {
                 return res.status(400).json({
                     error: "Batch price must be greater than zero"
+                });
+            }*/
+
+            if (
+                updates.price !== undefined &&(
+                    typeof updates.price !== "number" ||
+                    !Number.isFinite(updates.price) ||
+                    updates.price < 0
+                )
+            ) {
+                return res.status(400).json({
+                    error: "Batch price must be zero or greater"
                 });
             }
 

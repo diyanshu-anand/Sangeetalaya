@@ -483,3 +483,404 @@
     align-items: flex-start;
   }
 }
+/* ==========================================
+   TC-02: Improved Batch Creation Form
+========================================== */
+
+.batch-create-form {
+    width: 100%;
+    max-width: 100%;
+    padding: 28px;
+    margin: 24px 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+.batch-form-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.batch-form-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.batch-form-header h3 {
+    margin: 0 0 8px;
+    color: #172554;
+    font-size: 23px;
+}
+
+.batch-form-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.batch-form-required-note {
+    flex-shrink: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.batch-form-section {
+    padding: 24px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.batch-form-section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.batch-form-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.batch-form-section-heading h4 {
+    margin: 0 0 5px;
+    color: #1e293b;
+    font-size: 16px;
+}
+
+.batch-form-section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.batch-form-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.batch-form-fields-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.batch-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.batch-form-field-full {
+    grid-column: 1 / -1;
+}
+
+.batch-required {
+    color: #dc2626;
+}
+
+.batch-form-optional {
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.batch-form-field input,
+.batch-form-field textarea,
+.batch-form-field select {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.batch-form-field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.batch-form-field select[multiple] {
+    min-height: 125px;
+    padding: 8px;
+}
+
+.batch-form-field input:focus,
+.batch-form-field textarea:focus,
+.batch-form-field select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.batch-form-field small {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.batch-create-form .batch-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.batch-create-form .batch-form-actions button {
+    min-height: 43px;
+    padding: 10px 22px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.batch-create-form .batch-form-actions button[type="submit"] {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.batch-create-form .batch-form-actions button[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+.batch-create-form .batch-form-actions button[type="button"] {
+    border-color: #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+}
+
+.batch-create-form .batch-form-actions button[type="button"]:hover {
+    background: #f1f5f9;
+}
+
+.batch-create-form .batch-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .batch-create-form {
+        padding: 20px;
+    }
+
+    .batch-form-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 520px) {
+    .batch-create-form {
+        padding: 16px;
+    }
+
+    .batch-form-fields-two {
+        grid-template-columns: 1fr;
+    }
+
+    .batch-form-section {
+        padding: 20px 0;
+    }
+
+    .batch-form-header h3 {
+        font-size: 20px;
+    }
+
+    .batch-create-form .batch-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .batch-create-form .batch-form-actions button {
+        width: 100%;
+    }
+}
+/* Back Button - Always Visible */
+.course-navbar .back-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.course-navbar .back-button:hover,
+.course-navbar .back-button:focus {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+}
+
+.course-navbar .back-button:focus-visible {
+    outline: 3px solid #64748b;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   TC-03: Touch-Friendly Student Selection
+========================================== */
+
+.student-selection-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.student-selection-help {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.student-selection-summary {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.student-selection-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.student-selection-item {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.student-selection-item.selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.student-selection-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    cursor: pointer;
+    accent-color: #2563eb;
+}
+
+.student-selection-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.student-selection-details strong {
+    font-size: 0.95rem;
+}
+
+.student-selection-details small {
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.student-selection-empty {
+    margin: 0;
+    padding: 12px;
+    color: #64748b;
+}
+
+@media (max-width: 520px) {
+    .student-selection-list {
+        max-height: 300px;
+    }
+
+    .student-selection-item {
+        min-height: 52px;
+        padding: 12px;
+    }
+}
+
+
+/* ==========================================
+   TC-03 FIX: Horizontal Student Row Layout
+========================================== */
+
+.batch-create-form .student-selection-list .student-selection-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 0;
+    text-align: left;
+}
+
+.batch-create-form .student-selection-item .student-selection-details {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.batch-create-form .student-selection-item input[type="checkbox"] {
+    width: 20px;
+    min-width: 20px;
+    max-width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    margin: 0 0 0 auto;
+}
